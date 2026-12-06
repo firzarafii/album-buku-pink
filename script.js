@@ -2,16 +2,17 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // ==========================
-    // PENGATURAN BUKU
+    // ELEMEN WEBSITE
     // ==========================
 
     const bookElement = document.getElementById("book");
-
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const pageIndicator = document.getElementById("pageIndicator");
 
-    // Memastikan elemen tersedia
+    const music = document.getElementById("backgroundMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
     if (!bookElement || !prevBtn || !nextBtn || !pageIndicator) {
         console.error("Elemen buku tidak ditemukan.");
         return;
@@ -26,17 +27,17 @@ document.addEventListener("DOMContentLoaded", function () {
     photos.forEach(function (img) {
 
         img.addEventListener("error", function () {
-            console.error("Foto gagal dimuat:", img.getAttribute("src"));
+            console.error("Foto gagal dimuat:", img.src);
         });
 
         img.addEventListener("load", function () {
-            console.log("Foto berhasil dimuat:", img.getAttribute("src"));
+            console.log("Foto berhasil dimuat:", img.src);
         });
 
     });
 
     // ==========================
-    // PAGE FLIP
+    // CEK PAGEFLIP
     // ==========================
 
     if (typeof St === "undefined" || !St.PageFlip) {
@@ -45,14 +46,27 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // ==========================
+    // UKURAN BUKU
+    // ==========================
+
+    const isMobile = window.innerWidth <= 600;
+
+    const pageWidth = isMobile ? 320 : 380;
+    const pageHeight = isMobile ? 440 : 480;
+
+    // ==========================
+    // MEMBUAT BUKU
+    // ==========================
+
     const pageFlip = new St.PageFlip(bookElement, {
 
-        width: 380,
-        height: 480,
+        width: pageWidth,
+        height: pageHeight,
 
         size: "stretch",
 
-        minWidth: 280,
+        minWidth: 260,
         maxWidth: 760,
 
         minHeight: 350,
@@ -61,25 +75,25 @@ document.addEventListener("DOMContentLoaded", function () {
         showCover: true,
         usePortrait: true,
 
-        mobileScrollSupport: false,
+        mobileScrollSupport: true,
         flippingTime: 800,
 
-        maxShadowOpacity: 0.35,
+        maxShadowOpacity: 0.25,
         drawShadow: true,
 
         startPage: 0,
         autoSize: true,
+
         clickEventForward: true
 
     });
 
-    // Memuat halaman buku
     pageFlip.loadFromHTML(
         document.querySelectorAll("#book .page")
     );
 
     // ==========================
-    // NAVIGASI HALAMAN
+    // INFORMASI HALAMAN
     // ==========================
 
     function updatePageInfo() {
@@ -107,6 +121,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // ==========================
+    // TOMBOL NAVIGASI
+    // ==========================
+
     prevBtn.addEventListener("click", function () {
         pageFlip.flipPrev();
     });
@@ -125,9 +143,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // FITUR MUSIK
     // ==========================
 
-    const music = document.getElementById("backgroundMusic");
-    const musicBtn = document.getElementById("musicBtn");
-
     if (music && musicBtn) {
 
         musicBtn.addEventListener("click", function () {
@@ -139,13 +154,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         musicBtn.textContent = "♫ Pause Music";
                     })
                     .catch(function (error) {
-
                         console.error("Musik gagal diputar:", error);
 
                         alert(
                             "Musik gagal diputar. Pastikan file music/musik.mp3 tersedia."
                         );
-
                     });
 
             } else {
