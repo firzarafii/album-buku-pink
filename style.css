@@ -1,7 +1,7 @@
 
-/* ==========================
-   RESET
-========================== */
+/* =====================================
+   RESET & PENGATURAN DASAR
+===================================== */
 
 * {
     margin: 0;
@@ -15,692 +15,682 @@
     --light-pink: #fff0f4;
     --cream: #fffaf5;
     --text: #79515e;
+    --soft-pink: #f8dce4;
 }
 
-body {
-    min-height: 100vh;
-    font-family: 'DM Sans', sans-serif;
-    background: linear-gradient(135deg, #fff0f4, #fce0e8, #fff6f1);
-    color: var(--text);
+html {
+    width: 100%;
     overflow-x: hidden;
 }
 
-/* ==========================
-   CONTAINER
-========================== */
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 10% 10%, #ffffff 0, transparent 25%),
+        linear-gradient(135deg, #fff0f4, #f9dce5, #fff8f5);
+}
+
+/* =====================================
+   CONTAINER UTAMA
+===================================== */
 
 .container {
     width: 100%;
+    max-width: 430px;
     min-height: 100vh;
-    padding: 35px 15px;
+    min-height: 100svh;
+
+    margin: 0 auto;
+    padding: 25px 14px 20px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     position: relative;
+    z-index: 2;
 }
 
-/* ==========================
-   HEADER
-========================== */
-
-.header {
-    text-align: center;
-    margin-bottom: 35px;
-    position: relative;
-    z-index: 1;
-}
-
-.small-title {
-    font-size: 10px;
-    letter-spacing: 5px;
-    color: var(--dark-pink);
-    margin-bottom: 8px;
-}
-
-.header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 6vw, 55px);
-    font-weight: 500;
-    color: #bd7188;
-    line-height: 1.2;
-}
-
-.subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 14px;
-    margin-top: 8px;
-    color: #b77e8e;
-}
-
-/* ==========================
-   BACKGROUND DECORATION
-========================== */
+/* =====================================
+   ORNAMEN BACKGROUND
+===================================== */
 
 .decoration {
     position: fixed;
-    color: rgba(213, 126, 153, 0.3);
+    color: var(--pink);
+    opacity: 0.45;
     pointer-events: none;
     z-index: 0;
-    user-select: none;
 }
 
 .decoration-one {
     top: 12%;
-    left: 8%;
-    font-size: 55px;
+    left: 5%;
+    font-size: 35px;
+    transform: rotate(-15deg);
 }
 
 .decoration-two {
-    bottom: 15%;
-    right: 8%;
-    font-size: 65px;
+    top: 40%;
+    right: 5%;
+    font-size: 42px;
 }
 
 .decoration-three {
-    top: 45%;
-    right: 5%;
-    font-size: 35px;
+    bottom: 12%;
+    left: 8%;
+    font-size: 30px;
 }
 
-/* ==========================
-   BOOK AREA
-========================== */
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.small-title {
+    color: var(--dark-pink);
+    font-size: 9px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.2;
+    color: var(--dark-pink);
+    font-weight: 600;
+}
+
+.header h1 span {
+    color: var(--pink);
+}
+
+.subtitle {
+    max-width: 300px;
+    margin: 10px auto 0;
+
+    color: #a36c7d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   AREA BUKU
+===================================== */
 
 .book-area {
     width: 100%;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    perspective: 2000px;
-    position: relative;
-    z-index: 1;
+
+    margin: 0 auto;
+    padding: 10px 0;
+
+    perspective: 1500px;
 }
 
 #book {
-    width: 760px;
-    height: 480px;
-    max-width: 100%;
+    width: min(320px, calc(100vw - 32px));
+    height: auto;
+    aspect-ratio: 320 / 440;
+
     margin: 0 auto;
+
+    box-shadow: 0 15px 35px rgba(137, 75, 97, 0.18);
 }
 
-/* ==========================
-   PAGE
-========================== */
+/* =====================================
+   HALAMAN BUKU
+===================================== */
 
 .page {
     background: var(--cream);
     color: var(--text);
-    border: 1px solid #f3dce2;
+
+    border: 1px solid #edcbd4;
+
     overflow: hidden;
 }
 
 .page-content {
     width: 100%;
     height: 100%;
-    padding: 30px 25px;
+
+    padding: 22px 16px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     text-align: center;
+
     position: relative;
     overflow: hidden;
+
+    background:
+        radial-gradient(circle at top right, #ffe5ec 0, transparent 35%),
+        linear-gradient(145deg, #fffaf5, #fff0f4);
+
+    border: 7px solid #ffffff;
+    outline: 1px solid #edc3cf;
+    outline-offset: -10px;
 }
+
+/* Nomor halaman */
 
 .page-number {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    font-family: 'Playfair Display', serif;
-    font-size: 13px;
-    color: #d49aaa;
+    display: block;
+
+    color: var(--dark-pink);
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
 }
 
-/* ==========================
-   PHOTO
-========================== */
+/* =====================================
+   FOTO
+===================================== */
 
 .photo-frame {
-    width: 82%;
-    height: 60%;
-    max-height: 270px;
-    padding: 9px;
-    background: white;
-    box-shadow: 0 5px 20px rgba(150, 90, 110, 0.12);
-    transform: rotate(-2deg);
-    margin-bottom: 20px;
-    border: 1px solid #f5e5e9;
-    flex-shrink: 1;
+    width: 88%;
+    height: 58%;
+
+    margin: 8px auto 13px;
+    padding: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e9b9c7;
+    border-radius: 5px;
+
+    box-shadow: 0 6px 18px rgba(189, 113, 136, 0.18);
 }
 
 .photo-frame img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+
     display: block;
-    background: #fffafc;
+
+    object-fit: contain;
+
+    background: #fff0f4;
+    border-radius: 2px;
 }
 
-.page-content h3 {
+/* Judul foto */
+
+.page-content h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 23px;
-    font-weight: 500;
-    color: #bd7188;
-    margin-bottom: 8px;
-    line-height: 1.25;
+
+    color: var(--dark-pink);
+
+    font-size: clamp(17px, 5vw, 21px);
+    font-weight: 600;
+    line-height: 1.3;
+
+    margin: 5px 0;
 }
 
-.photo-caption {
-    font-size: 11px;
-    color: #a9818d;
-    line-height: 1.6;
+/* Deskripsi foto */
+
+.page-content p {
     max-width: 95%;
+
+    font-family: 'DM Sans', sans-serif;
+
+    color: #916574;
+
+    font-size: 10px;
+    line-height: 1.6;
+
+    overflow-wrap: break-word;
 }
 
-/* ==========================
-   FRONT COVER
-========================== */
+/* Hiasan hati */
+
+.page-heart {
+    color: var(--pink);
+    font-size: 19px;
+    margin-top: 7px;
+}
+
+/* =====================================
+   COVER DEPAN
+===================================== */
 
 .cover-page {
-    background: linear-gradient(145deg, #f4c6d2, #e9aabb);
-    color: white;
+    background: linear-gradient(
+        145deg,
+        #e99caf,
+        #bd7188
+    );
 }
 
 .cover-content {
-    width: 100%;
-    height: 100%;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,0.5);
-    outline: 1px solid rgba(255,255,255,0.5);
-    outline-offset: -12px;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.18), transparent 45%),
+        linear-gradient(145deg, #e99caf, #bd7188);
+
+    border: 7px solid #fce8ed;
+    outline: 1px solid rgba(255,255,255,0.7);
+
+    color: #ffffff;
 }
 
 .cover-flower {
+    font-size: 36px;
+    color: #fff1f4;
+    margin-bottom: 12px;
+}
+
+.cover-small {
+    color: #fff1f4 !important;
+    font-size: 8px !important;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+}
+
+.cover-content h2 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.cover-line {
+    width: 55px;
+    height: 1px;
+
+    background: rgba(255,255,255,0.8);
+
+    margin: 18px auto;
+}
+
+.cover-description {
+    max-width: 210px;
+
+    color: #fff5f7 !important;
+
+    font-size: 10px !important;
+    line-height: 1.8 !important;
+}
+
+.cover-heart {
+    color: #ffffff;
+    font-size: 28px;
+    margin-top: 18px;
+}
+
+.cover-bottom {
+    position: absolute;
+    bottom: 25px;
+
+    color: #fff1f4 !important;
+
+    font-size: 8px !important;
+    letter-spacing: 3px;
+}
+
+/* =====================================
+   HALAMAN PENUTUP
+===================================== */
+
+.ending-page {
+    background: #f8dce4;
+}
+
+.ending-content {
+    background:
+        radial-gradient(circle at center, #fffaf5, #ffe8ee);
+
+    border: 7px solid #ffffff;
+}
+
+.ending-flower {
+    color: var(--pink);
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.ending-small {
+    color: var(--dark-pink) !important;
+    font-size: 8px !important;
+    letter-spacing: 3px;
+}
+
+.ending-content h2 {
+    font-size: 29px;
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+.ending-content .cover-line {
+    background: var(--pink);
+}
+
+.ending-content p {
+    max-width: 210px;
+}
+
+.ending-heart {
+    color: var(--pink);
+    font-size: 30px;
+    margin-top: 17px;
+}
+
+.ending-bottom {
+    position: absolute;
+    bottom: 25px;
+
+    color: var(--dark-pink) !important;
+    font-size: 8px !important;
+    letter-spacing: 3px;
+}
+
+/* =====================================
+   COVER BELAKANG
+===================================== */
+
+.back-cover-page {
+    background: linear-gradient(
+        145deg,
+        #bd7188,
+        #e99caf
+    );
+}
+
+.back-content {
+    background: linear-gradient(
+        145deg,
+        #bd7188,
+        #e99caf
+    );
+
+    color: #ffffff;
+    border: 7px solid #fce8ed;
+}
+
+.back-flower {
+    color: #fff1f4;
     font-size: 35px;
     margin-bottom: 20px;
 }
 
-.cover-small {
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-bottom: 15px;
+.back-content h2 {
+    color: #ffffff;
+    font-size: 38px;
 }
 
-.cover-content h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 39px;
-    font-weight: 500;
-    line-height: 1.2;
+.back-content .cover-line {
+    background: rgba(255,255,255,0.8);
 }
 
-.cover-line {
-    width: 65px;
-    height: 1px;
-    background: white;
-    margin: 22px 0;
+.back-content p {
+    color: #fff5f7;
 }
 
-.cover-date {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 14px;
-}
-
-.cover-heart {
-    font-size: 30px;
-    margin-top: 22px;
-}
-
-/* ==========================
-   ENDING PAGE
-========================== */
-
-.ending-page {
-    background: #fff0f4;
-}
-
-.ending-content {
-    width: 100%;
-    height: 100%;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.ending-heart {
-    font-size: 55px;
-    color: #d98da3;
-    margin-bottom: 20px;
-}
-
-.ending-content h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 500;
-    color: #bd7188;
-    margin-bottom: 15px;
-}
-
-.ending-content p {
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.ending-small {
-    margin-top: 25px;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    color: #c17c91;
-}
-
-/* ==========================
-   BACK COVER
-========================== */
-
-.back-cover {
-    background: linear-gradient(145deg, #e9aabb, #f4c6d2);
-}
-
-.back-cover-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.back-heart {
     color: white;
-    text-align: center;
+    font-size: 28px;
+    margin-top: 20px;
 }
 
-.back-cover-content span {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.back-cover-content p {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: 5px;
-    font-size: 18px;
-}
-
-.back-cover-content small {
-    margin-top: 10px;
-    font-style: italic;
-}
-
-/* ==========================
-   NAVIGATION
-========================== */
+/* =====================================
+   NAVIGASI
+===================================== */
 
 .navigation {
+    width: 100%;
+
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 25px;
-    margin-top: 30px;
-    position: relative;
-    z-index: 5;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 20px auto 12px;
 }
 
-.nav-button {
+.navigation button {
+    min-height: 42px;
+
+    padding: 10px 16px;
+
     border: none;
-    background: #d98da3;
-    color: white;
-    padding: 11px 22px;
     border-radius: 30px;
-    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #e99caf,
+        #bd7188
+    );
+
+    color: white;
+
     font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    transition: 0.3s;
+    font-size: 11px;
+    font-weight: 600;
+
+    box-shadow: 0 5px 12px rgba(189, 113, 136, 0.2);
+
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.nav-button:hover {
-    background: #bd7188;
-    transform: translateY(-2px);
+.navigation button:active {
+    transform: scale(0.96);
 }
 
-.nav-button:disabled {
+.navigation button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    transform: none;
 }
 
 #pageIndicator {
-    font-size: 12px;
-    color: #a66e80;
-    min-width: 55px;
-    text-align: center;
-}
+    min-width: 65px;
 
-.swipe-hint {
+    color: var(--dark-pink);
+
     font-size: 11px;
-    color: #b58a97;
-    margin-top: 18px;
+    font-weight: 700;
+
     text-align: center;
 }
 
-/* ==========================
+/* =====================================
    MUSIC
-========================== */
+===================================== */
 
-.music-area {
-    position: relative;
-    z-index: 100;
-    margin-top: 22px;
+.music-section {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    pointer-events: auto;
+
+    margin-top: 10px;
+    text-align: center;
 }
 
-.music-button {
-    position: relative;
-    z-index: 101;
-    display: inline-block;
-    border: 1px solid #e5a7b8;
-    background: rgba(255,255,255,0.85);
-    color: #bd7188;
-    padding: 10px 22px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    transition: 0.3s;
-    pointer-events: auto;
+.music-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f8dce4;
+    color: var(--dark-pink);
+
+    font-size: 19px;
+
+    margin-bottom: 7px;
 }
 
-.music-button:hover {
-    background: #f4d0da;
-    transform: translateY(-2px);
+.music-title {
+    color: var(--dark-pink);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
 }
 
 .music-caption {
-    margin-top: 10px;
-    font-family: 'Playfair Display', serif;
-    font-size: 11px;
-    font-style: italic;
-    color: #bd8998;
-    text-align: center;
+    max-width: 260px;
+
+    color: #a36c7d;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    margin-top: 4px;
 }
 
-/* ==========================
+.music-controls {
+    margin-top: 12px;
+}
+
+#musicBtn {
+    min-height: 42px;
+
+    padding: 10px 22px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #e99caf,
+        #bd7188
+    );
+
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    box-shadow: 0 5px 12px rgba(189, 113, 136, 0.2);
+
+    cursor: pointer;
+}
+
+/* =====================================
    FOOTER
-========================== */
+===================================== */
 
 footer {
-    margin-top: 30px;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 12px;
-    color: #bd8998;
+    width: 100%;
+
+    margin-top: 22px;
+    padding-bottom: 10px;
+
+    color: #a36c7d;
+
     text-align: center;
+    font-size: 10px;
+    letter-spacing: 1px;
 }
 
-/* ==========================
-   TABLET
-========================== */
+/* =====================================
+   HP LAYAR KECIL
+===================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 350px) {
 
     .container {
-        padding: 30px 12px;
+        padding: 20px 10px;
     }
 
     .header {
-        margin-bottom: 25px;
-    }
-
-    #book {
-        width: 100%;
-        max-width: 340px;
-        height: 460px;
-    }
-
-    .page-content {
-        padding: 25px 15px;
-    }
-
-    .photo-frame {
-        width: 88%;
-        height: 58%;
-        padding: 7px;
         margin-bottom: 15px;
     }
 
-    .page-content h3 {
-        font-size: 19px;
-    }
-
-    .photo-caption {
-        font-size: 10px;
-    }
-
-    .cover-content {
-        padding: 22px;
-    }
-
-    .cover-content h2 {
-        font-size: 30px;
-    }
-
-    .navigation {
-        gap: 15px;
-        margin-top: 25px;
-    }
-
-    .decoration-one {
-        left: 2%;
-    }
-
-    .decoration-two {
-        right: 2%;
-    }
-}
-
-/* ==========================
-   MOBILE
-========================== */
-
-@media (max-width: 480px) {
-
-    .container {
-        padding: 25px 10px;
-    }
-
-    .header {
-        margin-bottom: 22px;
-    }
-
-    .small-title {
-        font-size: 9px;
-        letter-spacing: 3px;
-    }
-
     .header h1 {
-        font-size: clamp(30px, 9vw, 40px);
+        font-size: 25px;
     }
 
     .subtitle {
-        font-size: 12px;
-    }
-
-    #book {
-        width: 100%;
-        max-width: 320px;
-        height: 440px;
+        font-size: 10px;
     }
 
     .page-content {
-        padding: 22px 12px;
-    }
-
-    .page-number {
-        top: 12px;
-        right: 13px;
-        font-size: 11px;
+        padding: 16px 12px;
     }
 
     .photo-frame {
         width: 90%;
         height: 55%;
-        padding: 6px;
-        margin-bottom: 14px;
-    }
-
-    .page-content h3 {
-        font-size: 17px;
-        margin-bottom: 6px;
-    }
-
-    .photo-caption {
-        font-size: 9px;
-        line-height: 1.5;
-    }
-
-    .cover-content {
-        padding: 18px;
-    }
-
-    .cover-flower {
-        font-size: 28px;
-        margin-bottom: 14px;
-    }
-
-    .cover-small {
-        font-size: 8px;
-        letter-spacing: 3px;
     }
 
     .cover-content h2 {
-        font-size: 25px;
-    }
-
-    .cover-line {
-        margin: 16px 0;
-    }
-
-    .cover-date {
-        font-size: 12px;
-    }
-
-    .cover-heart {
-        font-size: 25px;
-        margin-top: 15px;
-    }
-
-    .ending-heart {
-        font-size: 42px;
-    }
-
-    .ending-content h2 {
-        font-size: 23px;
-    }
-
-    .ending-content p {
-        font-size: 10px;
-    }
-
-    .back-cover-content span {
-        font-size: 35px;
-    }
-
-    .back-cover-content p {
-        font-size: 14px;
-        letter-spacing: 3px;
+        font-size: 31px;
     }
 
     .navigation {
-        gap: 12px;
-        margin-top: 22px;
+        gap: 7px;
     }
 
-    .nav-button {
-        padding: 10px 15px;
+    .navigation button {
+        padding: 9px 12px;
         font-size: 10px;
-    }
-
-    #pageIndicator {
-        font-size: 11px;
-        min-width: 45px;
-    }
-
-    .swipe-hint {
-        font-size: 10px;
-        margin-top: 14px;
-    }
-
-    .music-area {
-        margin-top: 18px;
-    }
-
-    .music-button {
-        padding: 9px 20px;
-        font-size: 11px;
-    }
-
-    .music-caption {
-        font-size: 10px;
-    }
-
-    footer {
-        font-size: 10px;
-        margin-top: 22px;
-    }
-
-    .decoration-one {
-        font-size: 35px;
-    }
-
-    .decoration-two {
-        font-size: 40px;
-    }
-
-    .decoration-three {
-        font-size: 25px;
     }
 }
 
-/* ==========================
-   SMALL MOBILE
-========================== */
+/* =====================================
+   HP DENGAN LAYAR TINGGI TERBATAS
+===================================== */
 
-@media (max-width: 360px) {
+@media (max-height: 700px) {
 
-    #book {
-        max-width: 280px;
-        height: 400px;
+    .container {
+        padding-top: 15px;
     }
 
-    .photo-frame {
-        width: 92%;
-        height: 52%;
-        padding: 5px;
+    .header {
+        margin-bottom: 12px;
     }
 
-    .page-content h3 {
-        font-size: 15px;
-    }
-
-    .photo-caption {
-        font-size: 8px;
+    .book-area {
+        padding: 4px 0;
     }
 
     .navigation {
-        gap: 8px;
+        margin-top: 13px;
     }
 
-    .nav-button {
-        padding: 9px 12px;
-        font-size: 9px;
+    footer {
+        margin-top: 14px;
     }
 }
