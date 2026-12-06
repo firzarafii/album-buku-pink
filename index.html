@@ -1,127 +1,367 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8dce7">
-  <title>Our Little Moments ♡</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Portrait of Her ♡</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <div class="background-hearts" aria-hidden="true">♡　✿　♡　˚　♡　✿　♡</div>
 
-  <main class="app">
-    <header class="intro">
-      <p class="eyebrow">A LITTLE BOOK OF MEMORIES</p>
-      <h1>Our Little Moments <span>♡</span></h1>
-      <p class="subtitle">A collection of memories, made with love.</p>
-    </header>
+    <!-- Dekorasi -->
+    <div class="decoration decoration-one">♡</div>
+    <div class="decoration decoration-two">✿</div>
+    <div class="decoration decoration-three">♡</div>
 
-    <section class="book-area" aria-label="Album foto digital">
-      <div id="book" class="book">
-        <!-- COVER DEPAN -->
-        <div class="page cover-page">
-          <div class="cover-decoration">✿</div>
-          <div class="cover-content">
-            <p class="cover-small">A BOOK FULL OF</p>
-            <h2>Little<br>Memories</h2>
-            <div class="cover-heart">♡</div>
-            <p class="cover-caption">our story, one page at a time</p>
-            <div class="cover-ribbon">OPEN ME</div>
-          </div>
-          <span class="cover-flower flower-one">✿</span>
-          <span class="cover-flower flower-two">✿</span>
-        </div>
+    <main class="container">
 
-        <!-- HALAMAN 1 -->
-        <div class="page">
-          <div class="paper">
-            <span class="page-kicker">THE BEGINNING</span>
-            <div class="photo-frame"><img src="images/foto1.jpg" alt="Foto kenangan 1" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto1.jpg</small></div></div>
-            <p class="photo-note">a moment to remember</p>
-            <span class="page-number">01</span>
-          </div>
-        </div>
+        <!-- HEADER -->
+        <header class="header">
+            <p class="small-title">A LITTLE BOOK OF</p>
 
-        <!-- HALAMAN 2 -->
-        <div class="page">
-          <div class="paper">
-            <span class="page-kicker">SWEET DAYS</span>
-            <div class="photo-frame tilted"><img src="images/foto2.jpg" alt="Foto kenangan 2" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto2.jpg</small></div></div>
-            <p class="photo-note">little things, big feelings</p>
-            <span class="page-number">02</span>
-          </div>
-        </div>
+            <h1>A Portrait of Her</h1>
 
-        <!-- HALAMAN 3 -->
-        <div class="page">
-          <div class="paper">
-            <span class="page-kicker">FAVORITE MEMORY</span>
-            <div class="photo-frame"><img src="images/foto3.jpg" alt="Foto kenangan 3" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto3.jpg</small></div></div>
-            <p class="photo-note">one of my favorite days</p>
-            <span class="page-number">03</span>
-          </div>
-        </div>
+            <p class="subtitle">
+                every little detail is beautiful ♡
+            </p>
+        </header>
 
-        <!-- HALAMAN 4 -->
-        <div class="page">
-          <div class="paper">
-            <span class="page-kicker">JUST US</span>
-            <div class="photo-frame tilted-left"><img src="images/foto4.jpg" alt="Foto kenangan 4" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto4.jpg</small></div></div>
-            <p class="photo-note">keepsake no. 04</p>
-            <span class="page-number">04</span>
-          </div>
-        </div>
 
-        <!-- HALAMAN 5 -->
-        <div class="page">
-          <div class="paper">
-            <span class="page-kicker">A DAY TO KEEP</span>
-            <div class="photo-frame"><img src="images/foto5.jpg" alt="Foto kenangan 5" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto5.jpg</small></div></div>
-            <p class="photo-note">and many more to come</p>
-            <span class="page-number">05</span>
-          </div>
-        </div>
+        <!-- BUKU FOTO -->
+        <section class="book-area">
 
-        <!-- HALAMAN 6 -->
-        <div class="page">
-          <div class="paper">
-            <span class="page-kicker">A LITTLE NOTE</span>
-            <div class="closing-note">
-              <span class="note-heart">♡</span>
-              <p>Some moments deserve<br>to be kept forever.</p>
-              <small>thank you for being part of this story</small>
+            <div id="book">
+
+                <!-- SAMPUL DEPAN -->
+                <div class="page cover-page">
+                    <div class="cover-content">
+
+                        <span class="cover-flower">✿</span>
+
+                        <p class="cover-small">
+                            A COLLECTION OF
+                        </p>
+
+                        <h2>
+                            A Portrait<br>of Her
+                        </h2>
+
+                        <div class="cover-line"></div>
+
+                        <p class="cover-date">
+                            a little book about her beauty
+                        </p>
+
+                        <span class="cover-heart">♡</span>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 1 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">01</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto1.jpg" alt="Portrait 1">
+                        </div>
+
+                        <h3>A Beautiful Soul</h3>
+
+                        <p class="photo-caption">
+                            Ada keindahan yang tak perlu dicari, sebab ia hadir begitu saja dalam dirimu.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 2 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">02</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto2.jpg" alt="Portrait 2">
+                        </div>
+
+                        <h3>Her Lovely Smile</h3>
+
+                        <p class="photo-caption">
+                            Senyummu memiliki cara sederhana untuk membuat dunia terasa lebih indah.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 3 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">03</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto3.jpg" alt="Portrait 3">
+                        </div>
+
+                        <h3>Simply Charming</h3>
+
+                        <p class="photo-caption">
+                            Bahkan tanpa berusaha, pesonamu selalu punya caranya sendiri untuk terpancar.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 4 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">04</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto4.jpg" alt="Portrait 4">
+                        </div>
+
+                        <h3>Elegance in You</h3>
+
+                        <p class="photo-caption">
+                            Ada keanggunan dalam setiap hal kecil yang menjadikanmu begitu istimewa.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 5 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">05</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto5.jpg" alt="Portrait 5">
+                        </div>
+
+                        <h3>One of a Kind</h3>
+
+                        <p class="photo-caption">
+                            Bukan sekadar tentang paras, melainkan keindahan yang menjadikanmu berbeda.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 6 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">06</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto6.jpg" alt="Portrait 6">
+                        </div>
+
+                        <h3>Like a Flower</h3>
+
+                        <p class="photo-caption">
+                            Seperti bunga yang mekar, ada pesona yang tumbuh indah dalam dirimu.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 7 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">07</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto7.jpg" alt="Portrait 7">
+                        </div>
+
+                        <h3>Her Own Universe</h3>
+
+                        <p class="photo-caption">
+                            Dalam semestanya sendiri, kamu memiliki keindahan yang tak dimiliki siapa pun.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 8 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">08</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto8.jpg" alt="Portrait 8">
+                        </div>
+
+                        <h3>Timeless Beauty</h3>
+
+                        <p class="photo-caption">
+                            Ada hal-hal indah yang tak lekang oleh waktu, dan kamu salah satunya.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 9 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">09</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto9.jpg" alt="Portrait 9">
+                        </div>
+
+                        <h3>A Touch of Magic</h3>
+
+                        <p class="photo-caption">
+                            Entah bagaimana, kehadiranmu selalu membuat hal sederhana terasa istimewa.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- FOTO 10 -->
+                <div class="page">
+                    <div class="page-content">
+
+                        <p class="page-number">10</p>
+
+                        <div class="photo-frame">
+                            <img src="images/foto10.jpg" alt="Portrait 10">
+                        </div>
+
+                        <h3>My Favorite View</h3>
+
+                        <p class="photo-caption">
+                            Jika keindahan bisa diabadikan, mungkin inilah salah satu bentuk terbaiknya.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- HALAMAN PENUTUP -->
+                <div class="page ending-page">
+                    <div class="ending-content">
+
+                        <span class="ending-heart">♡</span>
+
+                        <h2>To be continued...</h2>
+
+                        <p>
+                            Sepuluh potret, begitu banyak keindahan,
+                            dan masih banyak cerita yang belum tertulis.
+                        </p>
+
+                        <p class="ending-small">
+                            with love, always ♡
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- SAMPUL BELAKANG -->
+                <div class="page back-cover">
+                    <div class="back-cover-content">
+
+                        <span>♡</span>
+
+                        <p>THE END</p>
+
+                        <small>but not the memories</small>
+
+                    </div>
+                </div>
+
             </div>
-            <span class="page-number">06</span>
-          </div>
+
+        </section>
+
+
+        <!-- NAVIGASI -->
+        <div class="navigation">
+
+            <button id="prevBtn" class="nav-button" type="button">
+                ← Previous
+            </button>
+
+            <span id="pageIndicator">Cover</span>
+
+            <button id="nextBtn" class="nav-button" type="button">
+                Next →
+            </button>
+
         </div>
 
-        <!-- COVER BELAKANG -->
-        <div class="page back-cover">
-          <div class="back-cover-inner">
-            <span>♡</span>
-            <p>THE END<br><small>but the memories stay</small></p>
-            <span>✿</span>
-          </div>
-        </div>
-      </div>
-    </section>
+        <p class="swipe-hint">
+            Geser halaman buku atau gunakan tombol di atas ♡
+        </p>
 
-    <div class="controls">
-      <button id="prevBtn" class="nav-button" type="button" aria-label="Halaman sebelumnya">‹</button>
-      <div class="page-status"><span id="pageStatus">Cover</span><span class="status-dot">♡</span></div>
-      <button id="nextBtn" class="nav-button" type="button" aria-label="Halaman berikutnya">›</button>
-    </div>
 
-    <div class="bottom-actions">
-      <button id="musicBtn" class="soft-button" type="button">♫ <span>Putar musik</span></button>
-      <p class="hint">Geser halaman atau gunakan tombol panah</p>
-    </div>
-    <audio id="bgMusic" src="music/musik.mp3" loop preload="none"></audio>
-    <footer>made with love <span>♡</span></footer>
-  </main>
+        
+<!-- MUSIK -->
+<div class="music-area">
 
-  <script src="script.js"></script>
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="music/musik.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+    </audio>
+
+    <button id="musicBtn" class="music-button" type="button">
+        ♫ Play Music
+    </button>
+
+    <p class="music-caption">
+        a little melody for your beautiful memories ♡
+    </p>
+
+</div>
+
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>made with ♡ and little memories</p>
+        </footer>
+
+    </main>
+
+
+    <!-- PAGE FLIP LIBRARY -->
+    <script src="https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
 </body>
 </html>
