@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce7">
+  <title>Our Little Moments ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+</head>
+<body>
+  <div class="background-hearts" aria-hidden="true">♡　✿　♡　˚　♡　✿　♡</div>
+
+  <main class="app">
+    <header class="intro">
+      <p class="eyebrow">A LITTLE BOOK OF MEMORIES</p>
+      <h1>Our Little Moments <span>♡</span></h1>
+      <p class="subtitle">A collection of memories, made with love.</p>
+    </header>
+
+    <section class="book-area" aria-label="Album foto digital">
+      <div id="book" class="book">
+        <!-- COVER DEPAN -->
+        <div class="page cover-page">
+          <div class="cover-decoration">✿</div>
+          <div class="cover-content">
+            <p class="cover-small">A BOOK FULL OF</p>
+            <h2>Little<br>Memories</h2>
+            <div class="cover-heart">♡</div>
+            <p class="cover-caption">our story, one page at a time</p>
+            <div class="cover-ribbon">OPEN ME</div>
+          </div>
+          <span class="cover-flower flower-one">✿</span>
+          <span class="cover-flower flower-two">✿</span>
+        </div>
+
+        <!-- HALAMAN 1 -->
+        <div class="page">
+          <div class="paper">
+            <span class="page-kicker">THE BEGINNING</span>
+            <div class="photo-frame"><img src="images/foto1.jpg" alt="Foto kenangan 1" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto1.jpg</small></div></div>
+            <p class="photo-note">a moment to remember</p>
+            <span class="page-number">01</span>
+          </div>
+        </div>
+
+        <!-- HALAMAN 2 -->
+        <div class="page">
+          <div class="paper">
+            <span class="page-kicker">SWEET DAYS</span>
+            <div class="photo-frame tilted"><img src="images/foto2.jpg" alt="Foto kenangan 2" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto2.jpg</small></div></div>
+            <p class="photo-note">little things, big feelings</p>
+            <span class="page-number">02</span>
+          </div>
+        </div>
+
+        <!-- HALAMAN 3 -->
+        <div class="page">
+          <div class="paper">
+            <span class="page-kicker">FAVORITE MEMORY</span>
+            <div class="photo-frame"><img src="images/foto3.jpg" alt="Foto kenangan 3" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto3.jpg</small></div></div>
+            <p class="photo-note">one of my favorite days</p>
+            <span class="page-number">03</span>
+          </div>
+        </div>
+
+        <!-- HALAMAN 4 -->
+        <div class="page">
+          <div class="paper">
+            <span class="page-kicker">JUST US</span>
+            <div class="photo-frame tilted-left"><img src="images/foto4.jpg" alt="Foto kenangan 4" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto4.jpg</small></div></div>
+            <p class="photo-note">keepsake no. 04</p>
+            <span class="page-number">04</span>
+          </div>
+        </div>
+
+        <!-- HALAMAN 5 -->
+        <div class="page">
+          <div class="paper">
+            <span class="page-kicker">A DAY TO KEEP</span>
+            <div class="photo-frame"><img src="images/foto5.jpg" alt="Foto kenangan 5" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>foto5.jpg</small></div></div>
+            <p class="photo-note">and many more to come</p>
+            <span class="page-number">05</span>
+          </div>
+        </div>
+
+        <!-- HALAMAN 6 -->
+        <div class="page">
+          <div class="paper">
+            <span class="page-kicker">A LITTLE NOTE</span>
+            <div class="closing-note">
+              <span class="note-heart">♡</span>
+              <p>Some moments deserve<br>to be kept forever.</p>
+              <small>thank you for being part of this story</small>
+            </div>
+            <span class="page-number">06</span>
+          </div>
+        </div>
+
+        <!-- COVER BELAKANG -->
+        <div class="page back-cover">
+          <div class="back-cover-inner">
+            <span>♡</span>
+            <p>THE END<br><small>but the memories stay</small></p>
+            <span>✿</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="prevBtn" class="nav-button" type="button" aria-label="Halaman sebelumnya">‹</button>
+      <div class="page-status"><span id="pageStatus">Cover</span><span class="status-dot">♡</span></div>
+      <button id="nextBtn" class="nav-button" type="button" aria-label="Halaman berikutnya">›</button>
+    </div>
+
+    <div class="bottom-actions">
+      <button id="musicBtn" class="soft-button" type="button">♫ <span>Putar musik</span></button>
+      <p class="hint">Geser halaman atau gunakan tombol panah</p>
+    </div>
+    <audio id="bgMusic" src="music/musik.mp3" loop preload="none"></audio>
+    <footer>made with love <span>♡</span></footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
