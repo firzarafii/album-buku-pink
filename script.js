@@ -1,71 +1,170 @@
-const bookElement = document.getElementById("book");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const pageStatus = document.getElementById("pageStatus");
-const musicBtn = document.getElementById("musicBtn");
-const bgMusic = document.getElementById("bgMusic");
 
-let pageFlip;
+document.addEventListener("DOMContentLoaded", function () {
 
-function updateControls() {
-  if (!pageFlip) return;
-  const current = pageFlip.getCurrentPageIndex();
-  const total = pageFlip.getPageCount();
-  prevBtn.disabled = current === 0;
-  nextBtn.disabled = current >= total - 1;
+    // ==========================
+    // PENGATURAN BUKU
+    // ==========================
 
-  if (current === 0) {
-    pageStatus.textContent = "Cover";
-  } else if (current === total - 1) {
-    pageStatus.textContent = "Sampul belakang";
-  } else {
-    pageStatus.textContent = `Halaman ${current}–${Math.min(current + 1, total - 2)}`;
-  }
-}
+    const bookElement = document.getElementById("book");
 
-window.addEventListener("load", () => {
-  if (!window.St || !window.St.PageFlip) {
-    pageStatus.textContent = "Periksa koneksi internet";
-    return;
-  }
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
 
-  pageFlip = new St.PageFlip(bookElement, {
-    width: 360,
-    height: 480,
-    size: "stretch",
-    minWidth: 260,
-    maxWidth: 600,
-    minHeight: 320,
-    maxHeight: 800,
-    showCover: true,
-    usePortrait: true,
-    mobileScrollSupport: false,
-    maxShadowOpacity: 0.28,
-    flippingTime: 850,
-    drawShadow: true,
-    startPage: 0,
-    autoSize: true
-  });
-
-  pageFlip.loadFromHTML(document.querySelectorAll(".page"));
-  pageFlip.on("flip", updateControls);
-  pageFlip.on("init", updateControls);
-  updateControls();
-});
-
-prevBtn.addEventListener("click", () => pageFlip && pageFlip.flipPrev());
-nextBtn.addEventListener("click", () => pageFlip && pageFlip.flipNext());
-
-musicBtn.addEventListener("click", async () => {
-  if (bgMusic.paused) {
-    try {
-      await bgMusic.play();
-      musicBtn.innerHTML = "♫ <span>Matikan musik</span>";
-    } catch (error) {
-      alert("Tambahkan file musik bernama musik.mp3 ke folder music terlebih dahulu.");
+    // Memastikan elemen tersedia
+    if (!bookElement || !prevBtn || !nextBtn || !pageIndicator) {
+        console.error("Elemen buku tidak ditemukan.");
+        return;
     }
-  } else {
-    bgMusic.pause();
-    musicBtn.innerHTML = "♫ <span>Putar musik</span>";
-  }
+
+    // ==========================
+    // CEK FOTO
+    // ==========================
+
+    const photos = document.querySelectorAll("#book img");
+
+    photos.forEach(function (img) {
+
+        img.addEventListener("error", function () {
+            console.error("Foto gagal dimuat:", img.getAttribute("src"));
+        });
+
+        img.addEventListener("load", function () {
+            console.log("Foto berhasil dimuat:", img.getAttribute("src"));
+        });
+
+    });
+
+    // ==========================
+    // PAGE FLIP
+    // ==========================
+
+    if (typeof St === "undefined" || !St.PageFlip) {
+        console.error("Library PageFlip gagal dimuat.");
+        alert("Library buku gagal dimuat. Periksa koneksi internet.");
+        return;
+    }
+
+    const pageFlip = new St.PageFlip(bookElement, {
+
+        width: 380,
+        height: 480,
+
+        size: "stretch",
+
+        minWidth: 280,
+        maxWidth: 760,
+
+        minHeight: 350,
+        maxHeight: 600,
+
+        showCover: true,
+        usePortrait: true,
+
+        mobileScrollSupport: false,
+        flippingTime: 800,
+
+        maxShadowOpacity: 0.35,
+        drawShadow: true,
+
+        startPage: 0,
+        autoSize: true,
+        clickEventForward: true
+
+    });
+
+    // Memuat halaman buku
+    pageFlip.loadFromHTML(
+        document.querySelectorAll("#book .page")
+    );
+
+    // ==========================
+    // NAVIGASI HALAMAN
+    // ==========================
+
+    function updatePageInfo() {
+
+        const currentPage = pageFlip.getCurrentPageIndex();
+        const totalPages = pageFlip.getPageCount();
+
+        if (currentPage === 0) {
+
+            pageIndicator.textContent = "Cover";
+
+        } else if (currentPage === totalPages - 1) {
+
+            pageIndicator.textContent = "End";
+
+        } else {
+
+            pageIndicator.textContent =
+                `${currentPage} / ${totalPages - 2}`;
+
+        }
+
+        prevBtn.disabled = currentPage === 0;
+        nextBtn.disabled = currentPage === totalPages - 1;
+
+    }
+
+    prevBtn.addEventListener("click", function () {
+        pageFlip.flipPrev();
+    });
+
+    nextBtn.addEventListener("click", function () {
+        pageFlip.flipNext();
+    });
+
+    pageFlip.on("flip", function () {
+        updatePageInfo();
+    });
+
+    updatePageInfo();
+
+    // ==========================
+    // FITUR MUSIK
+    // ==========================
+
+    const music = document.getElementById("backgroundMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    if (music && musicBtn) {
+
+        musicBtn.addEventListener("click", function () {
+
+            if (music.paused) {
+
+                music.play()
+                    .then(function () {
+                        musicBtn.textContent = "♫ Pause Music";
+                    })
+                    .catch(function (error) {
+
+                        console.error("Musik gagal diputar:", error);
+
+                        alert(
+                            "Musik gagal diputar. Pastikan file music/musik.mp3 tersedia."
+                        );
+
+                    });
+
+            } else {
+
+                music.pause();
+                musicBtn.textContent = "♫ Play Music";
+
+            }
+
+        });
+
+        music.addEventListener("play", function () {
+            musicBtn.textContent = "♫ Pause Music";
+        });
+
+        music.addEventListener("pause", function () {
+            musicBtn.textContent = "♫ Play Music";
+        });
+
+    }
+
 });
